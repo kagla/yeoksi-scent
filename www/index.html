@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여음</title>
+<meta name="description" content="처음과 중간, 마지막까지 남는 향을 하나씩 골라 만드는 향수 브랜드, 여음입니다.">
+<meta name="theme-color" content="#f3d9bd">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<div class="top">
+<header><div class="w"><a class="logo" href="#top">여음</a><nav aria-label="주요 메뉴"><a href="#cost">향수</a><a href="#wear">뿌리는 법</a><a href="#news">소식</a><a href="#ask">문의</a></nav></div></header>
+<main id="top">
+
+<!-- 첫 화면: 향의 이름, 설명, 색은 app.js 위쪽 NOTES 에서 고칩니다. -->
+<div class="stage">
+  <img src="house.jpg" alt="아침 햇살이 드는 유리 온실 조향실. 구리 증류기와 큰 향수병이 놓여 있다">
+  <canvas id="cv" role="img" aria-label="고른 향에 따라 식물이 바뀌는 3D 온실 조향실. 끌어서 둘러볼 수 있습니다"></canvas>
+  <h1>아침에 뿌리고<br>저녁에 알게 되는 향</h1>
+  <div class="dock" id="dock" hidden>
+    <fieldset><legend>처음 향</legend><div class="opt" data-row="0"></div></fieldset>
+    <fieldset><legend>중간 향</legend><div class="opt" data-row="1"></div></fieldset>
+    <fieldset><legend>남는 향</legend><div class="opt" data-row="2"></div></fieldset>
+    <fieldset class="when"><legend>뿌리고 나서</legend><div class="opt" id="when"></div></fieldset>
+    <p id="smell" aria-live="polite"></p>
+    <button class="b" id="book" type="button">이 향으로 문의</button>
+  </div>
+</div>
+</main></div>
+
+<!-- 시간에 따른 변화 -->
+<section class="w hours" id="hours"><h2>같은 향수가<br>세 번 달라집니다</h2>
+<ol><li><b>처음 향</b><i>10분에서 30분</i><p>뚜껑을 열고 바로 맡는 향입니다. 가볍고 빨리 날아갑니다. 매장에서 여기까지만 맡고 고르면 집에서 다르게 느껴집니다.</p></li>
+<li><b>중간 향</b><i>두 시간에서 네 시간</i><p>곁에 앉은 사람이 맡는 향입니다. 꽃과 잎의 향이 많고, 체온에 따라 조금씩 달라집니다.</p></li>
+<li><b>남는 향</b><i>여섯 시간 넘게</i><p>저녁에 소매나 목도리에서 나는 향입니다. 나무, 수지, 이끼처럼 무거운 향이라 오래 머뭅니다.</p></li></ol>
+<p class="tip">피부와 날씨에 따라 머무는 시간은 달라집니다. 그래서 병을 사기 전에 작은 것으로 하루를 보내 보시길 권합니다.</p></section>
+
+<!-- 향수: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="price" id="cost"><div class="w"><h2>작은 병부터<br>써 보세요</h2><div class="cost" id="ct">
+  <article><h3>골라 만드는 향수</h3><ul><li><b>시향 묶음</b><span class="d">2ml 세 병. 하루에 하나씩 써 보세요</span><span class="p">12,000원</span></li><li><b>10ml</b><span class="d">가방에 넣는 크기, 분사 약 100번</span><span class="p">38,000원</span></li><li><b>30ml</b><span class="d">매일 쓰면 두 달쯤</span><span class="p">89,000원</span></li><li><b>50ml</b><span class="d">유리병을 다시 채워 드립니다</span><span class="p">128,000원</span></li></ul></article>
+  <article><h3>함께 쓰는 것</h3><ul><li><b>50ml 다시 채우기</b><span class="d">빈 병을 가져오시면</span><span class="p">92,000원</span></li><li><b>옷장 향 주머니</b><span class="d">삼나무 조각과 말린 꽃, 두 개</span><span class="p">18,000원</span></li></ul></article>
+  <article><h3>온실에서</h3><ul><li><b>향 만들기 수업</b><span class="d">두 시간, 10ml 한 병을 가져가세요. 두 사람부터</span><span class="p">70,000원</span></li></ul></article>
+</div></div></section>
+
+<!-- 뿌리는 법 -->
+<section class="wear" id="wear"><div class="w"><h2>오래 남기고 싶을 때</h2>
+<dl><div><dt>어디에 뿌리나요?</dt><dd>목 옆, 팔꿈치 안쪽, 무릎 뒤처럼 따뜻한 곳에 한 번씩입니다. 손목끼리 비비면 처음 향이 빨리 사라집니다.</dd></div>
+<div><dt>옷에 뿌려도 되나요?</dt><dd>안감에 한 뼘 떨어져 뿌리세요. 실크와 밝은 옷, 가죽에는 얼룩이 남을 수 있습니다.</dd></div>
+<div><dt>어디에 두나요?</dt><dd>빛이 들지 않는 서랍이 좋습니다. 욕실은 온도와 습기가 자주 바뀌어 향이 빨리 상합니다.</dd></div>
+<div><dt>비행기에 가져가도 되나요?</dt><dd>국제선 객실에는 100ml 이하 용기만 가지고 탈 수 있습니다. 여음의 병은 모두 그보다 작습니다. 투명한 지퍼백에 넣어 주세요.</dd></div>
+<div><dt>피부가 예민한데 괜찮을까요?</dt><dd>전성분을 병 상자에 적고, 물으시면 미리 보내 드립니다. 팔 안쪽에 한 번 뿌리고 하루를 지켜본 뒤 쓰세요. 붉어지거나 가려우면 씻어내고 쓰지 마세요.</dd></div></dl></div></section>
+
+<!-- 교환과 환불: 실제로 하는 것과 같게 고치세요. -->
+<section class="w back" id="back"><h2>마음에 들지 않으면</h2><div><p><b>받은 날부터 7일 안에</b> 되돌릴 수 있습니다. 돌려보내는 배송비는 손님이 냅니다. 병의 봉인을 뜯어 쓰셨다면 받기 어렵습니다. 함께 넣은 2ml 견본을 먼저 써 보세요.</p><p><b>주문과 다르거나 깨져서 왔다면</b> 받은 날부터 3개월, 그 사실을 안 날부터 30일 안에 알려주세요. 배송비까지 여음이 냅니다.</p></div></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>1월 1일은 온실 문을 닫습니다<span>12월 20일</span></summary><p>주문하신 향수는 12월 30일까지 보내고, 1월 2일부터 다시 보냅니다.</p></details>
+  <details><summary>겨울에는 남는 향이 더 천천히 퍼집니다<span>12월 6일</span></summary><p>추운 날에는 옷을 입기 전에 살갗에 먼저 뿌려 보세요. 무거운 향도 덜 답답하게 느껴집니다.</p></details>
+</div></div></section>
+<!-- 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w">
+  <div><h2>어떤 향인지<br>말로 적어 주세요</h2><p>좋아하는 향수 이름, 싫어하는 냄새, 쓰는 때를 적어 주시면 고르신 향을 거기에 맞춰 다듬습니다. 온실에 오실 분은 날짜도 적어 주세요.</p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">무엇을 도와드릴까요?<select name="kind" id="kind"><option>시향 묶음 받아 보기</option><option>향수 주문</option><option>향 만들기 수업</option><option>선물 상담</option><option>그 밖의 문의</option></select></label>
+      <label class="wide">문의 내용<textarea name="message" placeholder="예: 겨울에 쓸 향을 찾고 있어요. 달콤한 향은 오래 맡으면 머리가 아파요." maxlength="3000" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>상담과 주문을 위해 이름, 전화번호, 메일 주소(적은 경우), 문의 내용을 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">문의 보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>문의를 받았습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>향을 다듬어 하루 안에 전화드리겠습니다.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+<footer><div class="w">여음. 예시시 온실길 9. 화요일부터 일요일, 오전 11시부터 저녁 7시. 홈페이지 예시를 위한 가상의 브랜드이며 향, 가격, 머무는 시간은 예시입니다.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

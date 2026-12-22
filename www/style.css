@@ -1,0 +1,43 @@
+:root{--bg:#fffaf1;--ink:#3b1722;--main:#7a2439;--rule:#e2cfc0;--line:#a5808a;--r:2px;--ri:2px;--type:Diphylleia,"Nanum Myeongjo",Batang,serif;--weight:400}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;color:var(--ink);background:var(--bg)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}fieldset{margin:0;padding:0;border:0;min-width:0}legend{padding:0}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px}[hidden]{display:none!important}
+.w{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;background:var(--main);color:var(--on,#fff);font-weight:650;border-radius:var(--r)}
+h1,h2,.logo{font-family:var(--type);font-weight:var(--weight)}
+header .w{display:flex;align-items:center;gap:30px;height:80px;max-width:1440px}.logo{font-size:27px;margin-right:auto;white-space:nowrap}header nav{display:flex;gap:30px}header nav a{padding:10px 0;font-weight:600;white-space:nowrap}
+.notice{display:block;padding:11px 20px;text-align:center;font-weight:650;background:var(--ink);color:var(--bg)}
+/* 첫 화면: 장면이 화면 전체를 채우고 글과 고르는 칸이 그 위에 놓인다 */
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#cv{display:none}.d3 .stage>img{transition:opacity .5s}.d3 .stage>img:has(+#cv.on){opacity:0}.d3 #cv{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .5s}.d3 #cv.on{opacity:1}.d3 #cv:active{cursor:grabbing}
+section{padding-block:clamp(68px,8.4vw,124px)}h2{font-size:clamp(32px,4.2vw,56px);line-height:1.22;letter-spacing:-.02em}
+.ask .w{display:grid;grid-template-columns:1fr 1.2fr;gap:64px}.ask .w>div>p{margin-top:18px;font-size:19px;max-width:27em}
+footer{padding-block:34px;font-size:15px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:grid;gap:6px;font-weight:600}.wide{grid-column:1/-1}
+input,textarea,select{width:100%;min-height:52px;padding:11px 14px;border:1px solid var(--line);border-radius:var(--ri,8px);background:#fff;color:var(--ink);font-weight:400}textarea{min-height:170px;resize:vertical}
+.agree{display:flex;align-items:flex-start;font-weight:400;gap:10px}.agree input{margin:3px 0 0;width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--main)}
+.trap{position:absolute;left:-9999px}
+.say{padding:16px 18px;background:#fff;color:var(--ink);font-weight:600;border-radius:var(--ri,8px)}.say.bad{box-shadow:inset 6px 0 #c4391d}
+.done{padding:36px;background:#fff;color:var(--ink);border-radius:var(--ri,8px)}.done h3{font-size:26px;line-height:1.35}.done p{margin:12px 0 24px}
+.news .w{display:grid;grid-template-columns:1fr 1.5fr;gap:24px 56px}.news details{border-bottom:1px solid var(--rule)}.news summary{display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:19px;font-weight:650;cursor:pointer;list-style:none}.news summary::-webkit-details-marker{display:none}.news summary span{font-weight:400;font-size:15px;white-space:nowrap}.news details p{padding-bottom:22px;max-width:38em;white-space:pre-line}
+.top{position:relative;background:#f3d9bd}header{position:absolute;inset:0 0 auto;z-index:3}
+.stage{position:relative;height:min(960px,100svh);min-height:700px;overflow:hidden}.notice:not([hidden])+.top .stage{height:min(960px,calc(100svh - 50px))}
+/* 밝은 온실 지붕 위에 글이 놓이므로 그 자리만 옅게 밝힌다 */
+.top{--veil:#fff3e2}.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 58% 62% at 14% 20%,color-mix(in srgb,var(--veil) 92%,transparent) 35%,transparent)}.stage>*{z-index:0}.top.night{--veil:#3b1228;color:#ffeeda}.top.night .dock{color:var(--ink)}h1,header{transition:color .6s}.stage h1,.stage .dock{z-index:2}
+h1{position:absolute;left:max(20px,4vw,calc(50vw - 720px + 4vw));top:clamp(104px,15vh,150px);font-size:clamp(42px,5vw,74px);line-height:1.2;letter-spacing:-.045em;-webkit-text-stroke:.018em currentColor;pointer-events:none}
+/* 고르는 칸은 향수병에 붙인 종이처럼 */
+.dock{position:absolute;right:max(20px,4vw,calc(50vw - 720px + 4vw));top:50%;translate:0 -46%;width:366px;padding:28px 28px 26px;background:#fffaf1;box-shadow:0 0 0 1px #3b1722,0 0 0 7px #fffaf1,0 26px 60px #3b172240;display:grid;gap:16px}
+.dock legend{font-size:15px;font-weight:650;margin-bottom:7px}.opt{display:grid;grid-template-columns:repeat(3,1fr)}.opt button{min-height:44px;padding:0 2px;border:1px solid #a5808a;margin-left:-1px;background:none;font-weight:600;font-size:16px;white-space:nowrap}.opt button:first-child{margin-left:0}.opt [aria-pressed=true]{position:relative;background:var(--ink);border-color:var(--ink);color:#fffaf1}
+.when{position:relative;padding-top:18px}.when::before{content:"";position:absolute;inset:0 0 auto;border-top:1px solid var(--rule)}.when legend{float:left;width:100%}.when .opt{clear:both}.when .opt [aria-pressed=true]{background:var(--main);border-color:var(--main)}
+#smell{height:58px;display:flex;align-items:center;font:400 20px/1.42 var(--type);letter-spacing:-.03em}
+.hours{display:grid;grid-template-columns:1fr 1.35fr;gap:36px 64px}.hours ol{border-top:1px solid var(--ink)}.hours li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:24px 0;border-bottom:1px solid var(--rule)}.hours b{font:400 29px/1.3 var(--type)}.hours i{font-style:normal;align-self:center;font-size:16px}.hours li p{grid-column:1/-1;max-width:36em}.hours .tip{grid-column:2;font-size:16px;max-width:36em}
+.price{background:var(--main);color:#fff3e2}.cost{columns:2;column-gap:80px;margin-top:44px}.cost article{break-inside:avoid;padding-bottom:46px}.cost h3{font:400 23px/1.4 var(--type);padding-bottom:12px;border-bottom:1px solid #e6b9a6}.cost li{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:15px 0;border-bottom:1px solid #985064}.cost b{font-size:20px;font-weight:600}.cost .d{grid-column:1;font-size:16px;color:#f7dccd}.cost .d:empty{display:none}.cost .p{grid-column:2;grid-row:1;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.wear dl{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:38px 80px}.wear dt{font-size:21px;font-weight:700;margin-bottom:6px}.wear dd{max-width:31em}.wear dl div:last-child{grid-column:1/-1}.wear dl div:last-child dd{max-width:46em}
+.back{display:grid;grid-template-columns:1fr 1.35fr;gap:28px 64px;padding-top:0}.back div{display:grid;gap:18px}.back p{max-width:38em}
+.news{background:#f3d9bd}.news details{border-color:#cda98d}.ask .b{min-height:58px}
+@media(max-width:1150px){.dock{width:340px;padding:22px}}
+@media(max-width:860px){header .w{height:66px;gap:14px}header nav{gap:15px;font-size:16px}.logo{font-size:25px}.stage,.notice:not([hidden])+.top .stage{height:auto;min-height:0;padding:80px 20px 28px;overflow:visible}h1{position:relative;left:auto;top:auto;font-size:40px}.stage::after{bottom:auto;height:300px;background:linear-gradient(180deg,color-mix(in srgb,var(--veil) 88%,transparent) 30%,transparent)}.d3 #cv,.stage>img{inset:0 0 auto;height:560px}.stage>img{object-position:32% 50%}.dock{position:relative;right:auto;top:auto;translate:none;width:auto;margin-top:345px}
+.hours,.back,.news .w,.ask .w{grid-template-columns:minmax(0,1fr);gap:28px}.hours .tip{grid-column:1}.cost{columns:1}.wear dl{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}.news summary{flex-direction:column;gap:2px}.done{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
